@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informática Profissionalizante — Tema 1: Fundamentos da Informática</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --bg-elevated: #273549;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border: #334155;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light-mode {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 1000;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      transition: width 0.15s ease;
+    }
+
+    /* Top Header / Hero */
+    header.hero {
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 60%, #0f2942 100%);
+      color: #f8fafc;
+      padding: 3.2rem 1.5rem 2.5rem;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::after {
+      content: "01001001 01001110 01000110 01001111";
+      position: absolute;
+      right: 2rem;
+      bottom: 1rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: rgba(56, 189, 248, 0.18);
+      letter-spacing: 3px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      color: #cbd5e1;
+      max-width: 680px;
+      font-size: 1.05rem;
+    }
+    .header-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-control {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.65rem 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+    .btn-control:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    /* Sticky Navigation */
+    nav.toc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      overflow-x: auto;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.75rem 1.25rem;
+      white-space: nowrap;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    section.module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.4rem, 3vw, 2.4rem);
+      box-shadow: var(--shadow);
+    }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .module-num {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .module-header h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      color: var(--text-primary);
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin: 1.8rem 0 0.75rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    /* Callout Reflection Box */
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 12px 12px 0;
+      margin: 1.5rem 0;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Grid for Figures & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .info-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .info-box h4 {
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Figure Container */
+    figure.media-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 1.25rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    figure.media-card:hover {
+      transform: translateY(-2px);
+    }
+    figure.media-card img {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: zoom-in;
+      background: #ffffff;
+      padding: 4px;
+    }
+    .img-fallback {
+      display: none;
+      width: 100%;
+      min-height: 180px;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .img-fallback code {
+      background: var(--bg-primary);
+      color: var(--accent);
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+    }
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    figcaption span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Interactive Generation Timeline */
+    .timeline-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .gen-tab {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .gen-tab.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .gen-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .gen-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      background: var(--bg-elevated);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    /* Quiz Section */
+    .quiz-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-item p {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+    .quiz-options {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .quiz-opt {
+      text-align: left;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+    .quiz-opt:hover {
+      border-color: var(--accent);
+    }
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--success);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+    }
+    .quiz-feedback {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+    }
+    .lightbox-caption {
+      color: #f8fafc;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      font-size: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* References */
+    ul.ref-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+    ul.ref-list li {
+      padding-left: 1rem;
+      border-left: 3px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      nav.toc-nav, .header-actions, .progress-container, #quiz-section { display: none; }
+      body { background: #fff; color: #000; }
+      section.module-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">Informática Profissionalizante • Tema 1</span>
+        <h1>Fundamentos da Informática</h1>
+        <p>Da Geração Zero às Redes de Computadores: explore a evolução histórica, a arquitetura de hardware, os tipos de software, bancos de dados e conectividade.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-control" id="themeToggle" title="Alternar tema claro/escuro">☀️ Modo Claro</button>
+        <button class="btn-control" onclick="window.print()" title="Imprimir ou salvar em PDF">🖨️ Imprimir</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION -->
+  <nav class="toc-nav" aria-label="Navegação por tópicos">
+    <div class="nav-inner">
+      <a href="#intro" class="nav-btn active">1. Introdução & Evolução</a>
+      <a href="#hardware" class="nav-btn">2. Hardware & Arquitetura</a>
+      <a href="#software" class="nav-btn">3. Software & Linguagens</a>
+      <a href="#dados" class="nav-btn">4. Banco de Dados & BI</a>
+      <a href="#redes" class="nav-btn">5. Redes de Computadores</a>
+      <a href="#quiz-section" class="nav-btn">🎯 Fixação Rápida</a>
+      <a href="#referencias" class="nav-btn">📚 Referências</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- MÓDULO 1: INTRODUÇÃO À INFORMÁTICA -->
+    <section id="intro" class="module-card">
+      <div class="module-header">
+        <span class="module-num">01</span>
+        <h2>Introdução à Informática e Evolução dos Computadores</h2>
+      </div>
+
+      <p>Olá, estudante! Já parou para pensar em como a evolução dos computadores ao longo dos anos gerou um impacto em como conhecemos a informática nos dias atuais?</p>
+      <p>Embora seja uma área de conhecimento amplamente desenvolvida no século 21, a informática é um campo de estudo que emergiu como objeto de inovação e estudos no final do século anterior, se dedicando ao <strong>processamento de informações por meio de recursos computacionais</strong> (Marçula; Benini Filho, 2019).</p>
+
+      <h3>A "Geração Zero" e as Primeiras Calculadoras</h3>
+      <p>De forma rudimentar e sem toda a modernidade que encontramos na Internet, a informática deu seus primeiros indícios de existência quando o ser humano desejou automatizar o ato de calcular. No histórico da computação, este primeiro momento é conhecido como a <strong>"geração zero"</strong> dos computadores, marcado pelo surgimento das primeiras calculadoras:</p>
+
+      <div class="grid-2">
+        <div>
+          <p><strong>Ábaco (~2.500 a.C.):</strong> Criado na época em que civilizações antigas como o Egito haviam descoberto o papiro e a tinta. Hoje é visto como brinquedo educativo em escolas, mas na época era uma ferramenta revolucionária e complexa para matemáticos e filósofos.</p>
+          <figure class="media-card">
+            <img src="fig1-abaco.jpg" alt="Figura 1 - Ábaco" onerror="handleImgError(this, 'fig1-abaco.jpg')">
+            <div class="img-fallback">
+              <strong>🖼️ Figura 1 | Ábaco</strong>
+              <span>Salve a imagem da pág. 3 como <code>fig1-abaco.jpg</code> na pasta do site.</span>
+            </div>
+            <figcaption>Figura 1 | Ábaco <span>Fonte: Shutterstock.</span></figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <p><strong>Pascalina (1642):</strong> Criada por Blaise Pascal, inventor prodígio que desenvolveu o artefato aos 19 anos. É considerada a <strong>primeira calculadora mecânica</strong> da história, operando por meio de engrenagens e rodas dentadas.</p>
+          <figure class="media-card">
+            <img src="fig2-pascalina.jpg" alt="Figura 2 - Calculadora de Pascal" onerror="handleImgError(this, 'fig2-pascalina.jpg')">
+            <div class="img-fallback">
+              <strong>🖼️ Figura 2 | Calculadora de Pascal</strong>
+              <span>Salve a imagem da pág. 3 como <code>fig2-pascalina.jpg</code> na pasta do site.</span>
+            </div>
+            <figcaption>Figura 2 | Calculadora de Pascal <span>Fonte: Wazlawick (2016, p. 28).</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">💡 Reflita: Calcular e computar significam a mesma coisa?</div>
+        <p style="margin-bottom:0;"><strong>A resposta é sim!</strong> Ao projetar um sistema computacional, espera-se que o dispositivo seja capaz de realizar cálculos, processar informações e fornecer respostas ao usuário de forma mais ágil do que se estivesse realizando cálculos de forma manual (Turing, 2019).</p>
+      </div>
+
+      <h3>Linha do Tempo Interativa das Gerações Eletrônicas</h3>
+      <p>Clique nas abas abaixo para explorar cada geração eletrônica dos computadores:</p>
+
+      <div class="timeline-tabs" role="tablist">
+        <button class="gen-tab active" onclick="openGen(event, 'gen1')">1ª Geração (Válvulas)</button>
+        <button class="gen-tab" onclick="openGen(event, 'gen2')">2ª Geração (Transistores)</button>
+        <button class="gen-tab" onclick="openGen(event, 'gen34')">3ª e 4ª Gerações (Circuitos Integrados)</button>
+      </div>
+
+      <!-- GERAÇÃO 1 -->
+      <div id="gen1" class="gen-panel active">
+        <p>Por volta da década de 1950 (período de 1945 até 1955), o primeiro computador eletrônico foi criado, inaugurando a <strong>Primeira Geração dos Computadores</strong> (Marçula; Benini Filho, 2019). A "estrela" dessa era foi o <strong>ENIAC</strong>, desenvolvido nos EUA para cálculos balísticos na Segunda Guerra Mundial.</p>
+        <p>Sua construção baseava-se em <strong>válvulas</strong> que se assemelhavam a lâmpadas de vidro incandescentes. Com mais de <strong>5 metros de altura</strong>, <strong>25 metros de comprimento</strong>, pesando cerca de <strong>30 toneladas</strong> e operando com <strong>18 mil válvulas</strong>, o ENIAC atingia velocidade 1.000 vezes maior que projetos eletromecânicos anteriores (Turing, 2019).</p>
+        <div class="grid-2">
+          <figure class="media-card">
+            <img src="fig3-valvulas.jpg" alt="Figura 3 - Válvulas do ENIAC" onerror="handleImgError(this, 'fig3-valvulas.jpg')">
+            <div class="img-fallback">
+              <strong>🖼️ Figura 3 | Válvulas do ENIAC</strong>
+              <span>Salve a imagem da pág. 4 como <code>fig3-valvulas.jpg</code></span>
+            </div>
+            <figcaption>Figura 3 | Válvulas do ENIAC <span>Fonte: Wikimedia Commons.</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="fig4-eniac.jpg" alt="Figura 4 - Computador ENIAC" onerror="handleImgError(this, 'fig4-eniac.jpg')">
+            <div class="img-fallback">
+              <strong>🖼️ Figura 4 | Computador ENIAC</strong>
+              <span>Salve a imagem da pág. 5 como <code>fig4-eniac.jpg</code></span>
+            </div>
+            <figcaption>Figura 4 | Computador ENIAC <span>Fonte: Shutterstock.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- GERAÇÃO 2 -->
+      <div id="gen2" class="gen-panel">
+        <p>Como seria inviável ter uma sala inteira dedicada a apenas um computador, a engenharia eletrônica substituiu a válvula pelo <strong>transistor</strong> na <strong>Segunda Geração de Computadores</strong> (1955 até 1965).</p>
+        <p>O transistor exercia praticamente a mesma função da válvula, porém de forma mais eficiente, muito menor em tamanho e com menor consumo de energia — permitindo equipamentos mais compactos, como o <strong>PDP-1</strong>.</p>
+        <div class="grid-2">
+          <figure class="media-card">
+            <img src="fig5-transistor.jpg" alt="Figura 5 - Dispositivo transistor" onerror="handleImgError(this, 'fig5-transistor.jpg')">
+            <div class="img-fallback">
+              <strong>🖼️ Figura 5 | Dispositivo transistor</strong>
+              <span>Salve a imagem da pág. 6 como <code>fig5-transistor.jpg</code></span>
+            </div>
+            <figcaption>Figura 5 | Dispositivo transistor <span>Fonte: Shutterstock.</span></figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="fig6-pdp1.jpg" alt="Figura 6 - PDP-1" onerror="handleImgError(this, 'fig6-pdp1.jpg')">
+            <div class="img-fallback">
+              <strong>🖼️ Figura 6 | PDP-1</strong>
+              <span>Salve a imagem da pág. 7 como <code>fig6-pdp1.jpg</code></span>
+            </div>
+            <figcaption>Figura 6 | PDP-1 <span>Fonte: Wikimedia Commons.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- GERAÇÃO 3 E 4 -->
+      <div id="gen34" class="gen-panel">
+        <p>O dispositivo que sucedeu o transistor foi o <strong>circuito integrado</strong>, utilizado na <strong>Terceira Geração</strong> (1965–1980, ex.: Família System 360 da IBM) e na <strong>Quarta Geração</strong> (a partir de 1980, ex.: Macintosh) até os dias atuais.</p>
+        <p>A miniaturização contínua favoreceu o surgimento dos <strong>microcomputadores</strong> no final da década de 1970. Hoje, os circuitos integrados — também chamados de <strong>microprocessadores</strong> — estão em PCs, notebooks e smartphones com componentes invisíveis a olho nu.</p>
+        <figure class="media-card">
+          <img src="fig7-microprocessador.jpg" alt="Figura 7 - Microprocessador com circuitos integrados" onerror="handleImgError(this, 'fig7-microprocessador.jpg')">
+          <div class="img-fallback">
+            <strong>🖼️ Figura 7 | Microprocessador com circuitos integrados</strong>
+            <span>Salve a imagem da pág. 8 como <code>fig7-microprocessador.jpg</code></span>
+          </div>
+          <figcaption>Figura 7 | Microprocessador com circuitos integrados <span>Fonte: Shutterstock.</span></figcaption>
+        </figure>
+      </div>
+
+      <h3>Quadro 1 | Síntese da Evolução dos Computadores</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Geração</th>
+              <th>Dispositivo Eletrônico</th>
+              <th>Período</th>
+              <th>Computadores de Destaque</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primeira</strong></td>
+              <td>Válvula</td>
+              <td>1945 até 1955</td>
+              <td>ENIAC</td>
+            </tr>
+            <tr>
+              <td><strong>Segunda</strong></td>
+              <td>Transistor</td>
+              <td>1955 até 1965</td>
+              <td>PDP-1</td>
+            </tr>
+            <tr>
+              <td><strong>Terceira</strong></td>
+              <td>Circuito integrado</td>
+              <td>1965 até 1980</td>
+              <td>Família System 360 da IBM</td>
+            </tr>
+            <tr>
+              <td><strong>Quarta</strong></td>
+              <td>Circuito integrado</td>
+              <td>A partir de 1980</td>
+              <td>Macintosh, entre outros</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Fonte: adaptado de Stallings (2010, p. 27).</p>
+    </section>
+
+    <!-- MÓDULO 2: HARDWARE -->
+    <section id="hardware" class="module-card">
+      <div class="module-header">
+        <span class="module-num">02</span>
+        <h2>Hardware e Arquitetura do Computador</h2>
+      </div>
+
+      <p>A evolução da informática esteve fortemente alinhada com as partes físicas dos computadores, chamadas de <strong>hardware</strong>. Juntamente com a lógica computacional, o armazenamento de informações e a conexão, integram a <strong>Tecnologia da Informação (TI)</strong>, composta por: <em>hardware, software, banco de dados e redes de computadores</em> (Stair; Reynolds, 2015).</p>
+      <p>O hardware constitui toda a arquitetura de um computador, reunindo memórias, Unidade Central de Processamento (CPU), dispositivos de entrada e saída e barramentos (Marçula; Benini Filho, 2019).</p>
+
+      <figure class="media-card">
+        <img src="fig8-arquitetura-hw.png" alt="Figura 8 - Componentes do hardware de um computador" onerror="handleImgError(this, 'fig8-arquitetura-hw.png')">
+        <div class="img-fallback">
+          <strong>🖼️ Figura 8 | Componentes do hardware de um computador</strong>
+          <span>Diagrama: Dispositivo de Entrada → CPU (Unidade de Controle ↔ ULA) ↔ Memória (Acesso Direto / Armazenamento em Massa) → Dispositivo de Saída. Salve como <code>fig8-arquitetura-hw.png</code>.</span>
+        </div>
+        <figcaption>Figura 8 | Componentes do hardware de um computador <span>Fonte: Marçula e Benini Filho (2019, p. 51).</span></figcaption>
+      </figure>
+
+      <h3>Memórias: Não Volátil vs. Volátil</h3>
+      <div class="grid-2">
+        <div class="info-box">
+          <h4>💾 Memória Não Volátil</h4>
+          <p>Armazena dados <strong>permanentemente</strong>, sem perdê-los quando o computador é desligado.</p>
+          <p><strong>Exemplos:</strong> Discos rígidos tradicionais (HDDs), unidades de estado sólido (SSDs SATA / NVMe M.2) e pen drives, escalando em capacidades ($MB \rightarrow GB \rightarrow TB$).</p>
+        </div>
+        <div class="info-box">
+          <h4>⚡ Memória Volátil (RAM)</h4>
+          <p>Perde todas as informações quando o computador é desligado, como a <strong>memória RAM</strong> (<em>Random Access Memory</em>).</p>
+          <p><strong>Função:</strong> Permite que os dados necessários naquele instante sejam acessados com altíssima velocidade para atender às solicitações do processador.</p>
+        </div>
+      </div>
+
+      <figure class="media-card">
+        <img src="fig9-memorias.jpg" alt="Figura 9 - Memória não volátil" onerror="handleImgError(this, 'fig9-memorias.jpg')">
+        <div class="img-fallback">
+          <strong>🖼️ Figura 9 | Memória não volátil (HDD, SSD 2.5", SSD SATA M.2 e NVMe M.2)</strong>
+          <span>Salve a imagem da pág. 9 como <code>fig9-memorias.jpg</code></span>
+        </div>
+        <figcaption>Figura 9 | Memória não volátil <span>Fonte: Shutterstock.</span></figcaption>
+      </figure>
+
+      <h3>Unidade Central de Processamento (CPU)</h3>
+      <p>A <strong>CPU</strong> é o "cérebro" do computador. Composta pela <strong>Unidade de Controle</strong> e pela <strong>Unidade Lógica e Aritmética (ULA)</strong>, é responsável por interpretar as informações recebidas das memórias e executar instruções, garantindo o funcionamento correto do sistema (ilustrada também pelo microprocessador da Figura 7).</p>
+
+      <h3>Dispositivos de Entrada, Saída e Armazenamento</h3>
+      <p>Permitem a interação entre o usuário e o computador, dividindo-se em três categorias:</p>
+      <div class="grid-3">
+        <div class="info-box">
+          <h4>⌨️ Periféricos de Entrada</h4>
+          <p>Enviam informações do usuário para o computador.</p>
+          <p><strong>Exemplos:</strong> Teclado, mouse, joystick, scanner, webcam e microfone.</p>
+        </div>
+        <div class="info-box">
+          <h4>🖥️ Periféricos de Saída</h4>
+          <p>Enviam informações processadas do computador para o usuário.</p>
+          <p><strong>Exemplos:</strong> Monitor, impressora, caixa de som, fone de ouvido e projetor.</p>
+        </div>
+        <div class="info-box">
+          <h4>📀 Armazenamento de Dados</h4>
+          <p>Podem tanto enviar quanto receber informações.</p>
+          <p><strong>Exemplos:</strong> Pen-drive USB, cartão de memória, disco rígido (HD), CD/DVD/Blu-Ray, disquete e HD externo.</p>
+        </div>
+      </div>
+
+      <figure class="media-card">
+        <img src="fig10-perifericos.png" alt="Figura 10 - Periféricos de entrada, saída e armazenamento" onerror="handleImgError(this, 'fig10-perifericos.png')">
+        <div class="img-fallback">
+          <strong>🖼️ Figura 10 | Periféricos de entrada, saída e armazenamento</strong>
+          <span>Salve a imagem das págs. 11/12 como <code>fig10-perifericos.png</code></span>
+        </div>
+        <figcaption>Figura 10 | Periféricos de entrada e saída <span>Fonte: Shutterstock.</span></figcaption>
+      </figure>
+
+      <h3>Barramentos (Buses)</h3>
+      <p>Os <strong>barramentos</strong> funcionam como as "estradas" do computador, interligando CPU, Chipset, Memória RAM, Placa de Vídeo, SSD e placas de som/rede para que todos os dispositivos se comuniquem entre si.</p>
+
+      <figure class="media-card">
+        <img src="fig11-barramentos.png" alt="Figura 11 - Interligação dos principais componentes de um computador" onerror="handleImgError(this, 'fig11-barramentos.png')">
+        <div class="img-fallback">
+          <strong>🖼️ Figura 11 | Interligação dos principais componentes de um computador</strong>
+          <span>Salve o diagrama da pág. 12 como <code>fig11-barramentos.png</code></span>
+        </div>
+        <figcaption>Figura 11 | Interligação dos principais componentes de um computador <span>Fonte: Elaborado pelo Autor.</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- MÓDULO 3: SOFTWARE -->
+    <section id="software" class="module-card">
+      <div class="module-header">
+        <span class="module-num">03</span>
+        <h2>Software e Linguagens de Programação</h2>
+      </div>
+
+      <p>O <strong>software</strong> é a parte "intangível" dos computadores, apresentando-se na forma de um conjunto de instruções lógicas que formam um programa. Divide-se em <strong>software de aplicação</strong> (satisfaz as necessidades do usuário) e <strong>software de sistema</strong> (administra o ambiente computacional) (Marçula; Benini Filho, 2019).</p>
+
+      <div class="grid-2" style="align-items: center;">
+        <div>
+          <p><strong>Do tangível ao intangível:</strong> Enquanto existem calculadoras físicas como dispositivos tangíveis (como o ábaco e a Pascalina), nos computadores atuais elas operam como <strong>software de aplicação</strong> (Figura 12).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th>Software de Aplicação</th>
+                  <th>Software de Sistemas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tarefa</strong></td>
+                  <td>Satisfazer necessidades do negócio/usuário</td>
+                  <td>Administrar o ambiente computacional</td>
+                </tr>
+                <tr>
+                  <td><strong>Usuários</strong></td>
+                  <td>Profissionais do negócio e usuários finais</td>
+                  <td>Profissionais do negócio e de computação</td>
+                </tr>
+                <tr>
+                  <td><strong>Subtipos</strong></td>
+                  <td>Processadores de texto, planilhas, apresentações, calculadoras etc.</td>
+                  <td>Sistemas operacionais, drivers, utilitários etc.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Quadro 2 | Diferenças entre software de aplicação e software de sistemas. Fonte: Stair e Reynolds (2015, p. 123).</p>
+        </div>
+
+        <figure class="media-card">
+          <img src="fig12-calculadora.png" alt="Figura 12 - Calculadora como Software de Aplicação" onerror="handleImgError(this, 'fig12-calculadora.png')">
+          <div class="img-fallback">
+            <strong>🖼️ Figura 12 | Calculadora como Software de Aplicação</strong>
+            <span>Salve a imagem da pág. 13 como <code>fig12-calculadora.png</code></span>
+          </div>
+          <figcaption>Figura 12 | Calculadora como Software de Aplicação <span>Fonte: Wikimedia.</span></figcaption>
+        </figure>
+      </div>
+
+      <h3>Linguagens de Programação</h3>
+      <p>Enquanto humanos se comunicam em idiomas nativos, os computadores operam em linguagem de máquina binária (<strong>0's e 1's</strong>). As <strong>linguagens de programação</strong> atuam como ponte intermediária entre a lógica humana e a máquina.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Linguagem de Programação</th>
+              <th>Principais Utilizações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Python</strong></td>
+              <td>Softwares web, processamento e interpretação de dados, automação de tarefas e inteligência artificial.</td>
+            </tr>
+            <tr>
+              <td><strong>JavaScript</strong></td>
+              <td>Desenvolvimento web e de aplicativos móveis.</td>
+            </tr>
+            <tr>
+              <td><strong>Java</strong></td>
+              <td>Aplicações empresariais, aplicativos móveis (Android) e sistemas para automóveis, dispositivos médicos, eletrodomésticos etc.</td>
+            </tr>
+            <tr>
+              <td><strong>C / C++</strong></td>
+              <td>Sistemas operacionais, jogos digitais e softwares de alto desempenho.</td>
+            </tr>
+            <tr>
+              <td><strong>C#</strong></td>
+              <td>Aplicativos desktop para Windows, jogos digitais e aplicações web.</td>
+            </tr>
+            <tr>
+              <td><strong>PHP</strong></td>
+              <td>Sites dinâmicos, sistemas de gerenciamento de conteúdo (CMS) e servidores web.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Quadro 3 | Tipos de Linguagens de Programação. Fonte: Elaborado pelo autor.</p>
+    </section>
+
+    <!-- MÓDULO 4: BANCO DE DADOS -->
+    <section id="dados" class="module-card">
+      <div class="module-header">
+        <span class="module-num">04</span>
+        <h2>Banco de Dados, Business Intelligence e Big Data</h2>
+      </div>
+
+      <p>As informações processadas pelo hardware e software precisam ser armazenadas e recuperadas com rapidez. Para isso utilizam-se os <strong>bancos de dados</strong>, responsáveis por organizar as informações de forma estruturada.</p>
+      <p><strong>Analogia da Biblioteca:</strong> Imagine um banco de dados como uma grande biblioteca em que cada livro é um "dado". Separar os livros por gênero, ano ou autor facilita a localização imediata; sem essa organização estruturada, encontrar um registro específico ao acaso seria quase impossível.</p>
+
+      <figure class="media-card">
+        <img src="fig13-biblioteca.jpg" alt="Figura 13 - Biblioteca como analogia de Banco de Dados" onerror="handleImgError(this, 'fig13-biblioteca.jpg')">
+        <div class="img-fallback">
+          <strong>🖼️ Figura 13 | Biblioteca sem organização clara das seções de livros</strong>
+          <span>Salve a imagem da pág. 14 como <code>fig13-biblioteca.jpg</code></span>
+        </div>
+        <figcaption>Figura 13 | Biblioteca sem organização clara das seções de livros <span>Fonte: Shutterstock.</span></figcaption>
+      </figure>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h4>📊 Business Intelligence (BI)</h4>
+          <p>Auxilia na análise dos dados armazenados na organização, transformando registros brutos em painéis e reflexões fundamentais para a tomada de decisões estratégicas (Stair; Reynolds, 2015).</p>
+        </div>
+        <div class="info-box">
+          <h4>🌐 Big Data</h4>
+          <p>Processa e analisa volumes massivos e variados de dados em alta velocidade — algo inviável com métodos tradicionais — permitindo identificar padrões e tendências ocultas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 5: REDES DE COMPUTADORES -->
+    <section id="redes" class="module-card">
+      <div class="module-header">
+        <span class="module-num">05</span>
+        <h2>Redes de Computadores e Protocolos</h2>
+      </div>
+
+      <p>Substituindo antigos meios como cartas e telégrafos, as <strong>redes de computadores</strong> consistem na interconexão entre dispositivos, podendo ocorrer dentro de um mesmo espaço físico (<strong>intranet</strong>) ou em escala global (<strong>internet</strong>), viabilizando e-mails, videoconferências e redes sociais.</p>
+
+      <h3>Elementos Constituintes de uma Rede</h3>
+      <div class="grid-3">
+        <div class="info-box">
+          <h4>📱 1. Dispositivos</h4>
+          <p>Equipamentos finais próximos ao usuário (smartphones, notebooks) e equipamentos de interconexão (roteadores, switches).</p>
+        </div>
+        <div class="info-box">
+          <h4>🔌 2. Meios Físicos</h4>
+          <p>Canais de transmissão que interligam os nós: <strong>cabos de rede</strong> (par trançado, fibra óptica) ou <strong>ondas de rádio</strong> (redes sem fio / Wi-Fi).</p>
+        </div>
+        <div class="info-box">
+          <h4>📜 3. Protocolos (ex.: IP)</h4>
+          <p>Normas e regras de comunicação. O protocolo <strong>IP (Internet Protocol)</strong> identifica exclusivamente cada dispositivo na rede por um endereço numérico (como o endereço de uma casa).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <figure class="media-card">
+          <img src="fig14-wifi.jpg" alt="Figura 14 - Smartphone e notebook conectados ao roteador" onerror="handleImgError(this, 'fig14-wifi.jpg')">
+          <div class="img-fallback">
+            <strong>🖼️ Figura 14 | Smartphone e notebook conectados ao roteador</strong>
+            <span>Salve a imagem da pág. 15 como <code>fig14-wifi.jpg</code></span>
+          </div>
+          <figcaption>Figura 14 | Smartphone e notebook conectados ao roteador <span>Fonte: Shutterstock.</span></figcaption>
+        </figure>
+
+        <figure class="media-card">
+          <img src="fig15-rede-ip.png" alt="Figura 15 - Exemplo de uma rede de computadores com endereços IP" onerror="handleImgError(this, 'fig15-rede-ip.png')">
+          <div class="img-fallback">
+            <strong>🖼️ Figura 15 | Exemplo de uma rede de computadores</strong>
+            <span>Clientes (192.168.0.2 e 192.168.0.3) → Rede privada → Roteador → Internet → Servidor (200.100.10.1). Salve como <code>fig15-rede-ip.png</code>.</span>
+          </div>
+          <figcaption>Figura 15 | Exemplo de uma rede de computadores <span>Fonte: Elaborado pelo Autor.</span></figcaption>
+        </figure>
+      </div>
+
+      <h3>Quadro 4 | Classificação dos Tipos de Rede de Comunicação</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de Rede</th>
+              <th>Descrição</th>
+              <th>Exemplos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LAN (Rede de Abrangência Local)</strong></td>
+              <td>Limitadas a uma área geográfica pequena, como um escritório, residência ou prédio.</td>
+              <td>Casas, laboratórios, redes corporativas internas.</td>
+            </tr>
+            <tr>
+              <td><strong>MAN (Rede Metropolitana)</strong></td>
+              <td>Abrangem uma cidade ou área metropolitana inteira.</td>
+              <td>Campus universitários, redes municipais.</td>
+            </tr>
+            <tr>
+              <td><strong>WAN (Rede de Longa Distância)</strong></td>
+              <td>Cobrem grandes áreas geográficas, como estados, países ou continentes.</td>
+              <td>Internet, redes intercontinentais.</td>
+            </tr>
+            <tr>
+              <td><strong>Ponto a Ponto (P2P)</strong></td>
+              <td>Comunicação direta entre dispositivos, sem necessidade de um servidor central.</td>
+              <td>Compartilhamento direto de arquivos entre dois computadores.</td>
+            </tr>
+            <tr>
+              <td><strong>Cliente-Servidor</strong></td>
+              <td>O dispositivo "cliente" solicita serviços ou recursos a um "servidor" central.</td>
+              <td>Navegador web (cliente) acessando um site hospedado em um servidor.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Fonte: Elaborado pelo Autor. Todo o tráfego de rede deve obedecer a normas de <strong>segurança da informação</strong> para proteger os dados contra ameaças virtuais.</p>
+    </section>
+
+    <!-- MÓDULO 6: QUIZ INTERATIVO DE REVISÃO -->
+    <section id="quiz-section" class="module-card">
+      <div class="module-header">
+        <span class="module-num">🎯</span>
+        <h2>Verificação de Aprendizagem</h2>
+      </div>
+      <p>Teste rapidamente os conceitos estudados no Tema 1:</p>
+
+      <div class="quiz-item">
+        <p>1. Qual componente eletrônico substituiu as válvulas da Primeira Geração, reduzindo drasticamente o tamanho e o consumo de energia dos computadores na Segunda Geração (1955–1965)?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="checkAnswer(this, false, 'Incorreto. O ábaco pertence à Geração Zero (~2.500 a.C.).')">A) Ábaco mecânico</button>
+          <button class="quiz-opt" onclick="checkAnswer(this, true, 'Correto! O transistor substituiu a válvula na 2ª Geração (ex.: PDP-1).')">B) Transistor</button>
+          <button class="quiz-opt" onclick="checkAnswer(this, false, 'Incorreto. O circuito integrado marca a 3ª e 4ª Gerações.')">C) Circuito integrado (Microprocessador)</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-item">
+        <p>2. Qual das alternativas apresenta exclusivamente exemplos de memória NÃO VOLÁTIL?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="checkAnswer(this, false, 'Incorreto. A memória RAM é volátil e perde os dados ao desligar o equipamento.')">A) Memória RAM e Registradores da CPU</button>
+          <button class="quiz-opt" onclick="checkAnswer(this, true, 'Correto! HDD, SSD e Pen Drive mantêm os dados gravados mesmo sem energia elétrica.')">B) Disco Rígido (HDD), SSD e Pen Drive</button>
+          <button class="quiz-opt" onclick="checkAnswer(this, false, 'Incorreto. Barramentos são vias de comunicação, não memórias.')">C) Barramentos e Chipset</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-item">
+        <p>3. Qual classificação de rede abrange uma cidade ou área metropolitana, como redes municipais ou grandes campi universitários?</p>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="checkAnswer(this, false, 'Incorreto. LAN refere-se a redes locais pequenas (casas, escritórios).')">A) LAN (Local Area Network)</button>
+          <button class="quiz-opt" onclick="checkAnswer(this, true, 'Correto! MAN (Metropolitan Area Network) cobre uma cidade ou área metropolitana.')">B) MAN (Metropolitan Area Network)</button>
+          <button class="quiz-opt" onclick="checkAnswer(this, false, 'Incorreto. WAN cobre países ou continentes, como a Internet.')">C) WAN (Wide Area Network)</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <!-- REFERÊNCIAS -->
+    <section id="referencias" class="module-card">
+      <div class="module-header">
+        <span class="module-num">📚</span>
+        <h2>Referências Bibliográficas</h2>
+      </div>
+      <ul class="ref-list">
+        <li>MARÇULA, M.; BENINI FILHO, P. A. <strong>Informática: Conceitos e Aplicações</strong>. 5. ed. São Paulo: Érica, 2019.</li>
+        <li>STAIR, R. M.; REYNOLDS, G. W. <strong>Princípios de sistemas de informação</strong>. São Paulo: Cengage Learning, 2015.</li>
+        <li>STALLINGS, W. <strong>Arquitetura e Organização de Computadores</strong>. 8. ed. São Paulo: Pearson, 2010.</li>
+        <li>TURING, D. <strong>A história da computação: do Ábaco à Inteligência Artificial</strong>. São Paulo: M. Books, 2019.</li>
+        <li>WAZLAWICK, R. S. <strong>História da computação</strong>. Rio de Janeiro: Elsevier, 2016.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Informática Profissionalizante • Tema 1: Fundamentos da Informática • Material Didático Interativo
+  </footer>
+
+  <!-- LIGHTBOX PARA AMPLIAR IMAGENS -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Fechar">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCap"></div>
+  </div>
+
+  <script>
+    // 1. Barra de progresso de leitura e destaque do menu ativo
+    const progressBar = document.getElementById('progressBar');
+    const sections = document.querySelectorAll('section.module-card');
+    const navLinks = document.querySelectorAll('.nav-btn');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = scrolled + '%';
+
+      let current = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 130;
+        if (scrollTop >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // 2. Alternar Tema Claro / Escuro
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      themeToggle.textContent = isLight ? '🌙 Modo Escuro' : '☀️ Modo Claro';
+    });
+
+    // 3. Abas da Linha do Tempo das Gerações
+    function openGen(evt, genId) {
+      document.querySelectorAll('.gen-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.gen-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(genId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // 4. Fallback caso a imagem ainda não esteja salva localmente na pasta
+    function handleImgError(imgEl, filename) {
+      imgEl.style.display = 'none';
+      const fallback = imgEl.nextElementSibling;
+      if (fallback && fallback.classList.contains('img-fallback')) {
+        fallback.style.display = 'flex';
+      }
+    }
+
+    // 5. Lightbox ao clicar nas figuras
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCap = document.getElementById('lightboxCap');
+
+    document.querySelectorAll('figure.media-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        const cap = img.closest('figure').querySelector('figcaption');
+        lightboxCap.textContent = cap ? cap.innerText : img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 6. Quiz de Fixação
+    function checkAnswer(btn, isCorrect, feedbackText) {
+      const container = btn.closest('.quiz-item');
+      const buttons = container.querySelectorAll('.quiz-opt');
+      const feedbackEl = container.querySelector('.quiz-feedback');
+
+      buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      feedbackEl.textContent = feedbackText;
+      feedbackEl.style.color = isCorrect ? 'var(--success)' : '#ef4444';
+    }
+  </script>
+</body>
+</html>
